@@ -1,4 +1,4 @@
-# Abdulkadir Demir — Portfolyo
+﻿# A.Kadir Demir — Portfolyo
 
 Kişisel portfolyo sitesi. Next.js (App Router), TypeScript, Tailwind CSS ve Framer Motion ile hazırlandı. GitHub projeleri sunucu tarafında GitHub API'den çekilir ve saatlik önbelleklenir.
 
@@ -18,7 +18,7 @@ npm run lint     # ESLint
 
 Tüm kişisel bilgiler `src/config/site.ts` içindedir:
 
-- `name`, `school`, `role`, `tagline`, `intro`: başlık ve tanıtım metinleri.
+- `name`, `role`, `tagline`, `intro`: başlık ve tanıtım metinleri.
 - `email`: iletişim bölümündeki e-posta (şu an yer tutucu: `eposta@ornek.com`).
 - `interests`, `technologies`: Hakkımda bölümündeki ilgi alanları ve teknoloji listesi.
 - `githubUsername`: projelerin çekildiği GitHub hesabı.

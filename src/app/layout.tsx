@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://kdemirwarehouse.vercel.app";
 
-const description = `${site.name} — ${site.school}, ${site.role}. ${site.tagline}`;
+const description = `${site.name} — ${site.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,14 +32,13 @@ export const metadata: Metadata = {
   },
   description,
   keywords: [
-    "Abdulkadir Demir",
+    "A.Kadir Demir",
     "kdemirwarehouse",
     "yazılım mühendisliği",
     "portfolyo",
     "yapay zekâ",
     "makine öğrenmesi",
     "görüntü işleme",
-    "Fırat Üniversitesi",
   ],
   authors: [{ name: site.name, url: site.githubUrl }],
   creator: site.name,

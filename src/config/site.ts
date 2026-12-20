@@ -1,10 +1,8 @@
 export const site = {
-  name: "Abdulkadir Demir",
+  name: "A.Kadir Demir",
   shortName: "kdemir",
-  role: "Yazılım Mühendisliği Öğrencisi",
-  school: "Fırat Üniversitesi",
-  tagline:
-    "Yapay zekâ, görüntü işleme ve yazılım mimarisiyle uğraşan bir yazılım mühendisliği öğrencisi.",
+  role: "Forward Deployed Engineer",
+  tagline: "Forward Deployed Engineer",
   intro:
     "Fırat Üniversitesi'nde Yazılım Mühendisliği 2. sınıf öğrencisiyim. Makine öğrenmesi modelleri, bilgisayarlı görü ve temiz yazılım mimarisi üzerine projeler geliştiriyorum.",
   githubUsername: "kdemirwarehouse",

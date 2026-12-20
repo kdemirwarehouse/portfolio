@@ -49,7 +49,7 @@ export function Hero() {
           >
             <Image
               src="/me.jpg"
-              alt="Abdulkadir Demir'in karanlık bir odada masa lambasının sıcak ışığı altında çekilmiş portresi"
+              alt="A.Kadir Demir'in karanlık bir odada masa lambasının sıcak ışığı altında çekilmiş portresi"
               fill
               priority
               sizes="(max-width: 640px) 76vw, (max-width: 1024px) 384px, 480px"
@@ -79,21 +79,13 @@ export function Hero() {
           animate="show"
           transition={{ staggerChildren: 0.14, delayChildren: 0.5 }}
         >
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.9, ease }}
-            className="font-mono text-[0.7rem] uppercase tracking-[0.32em] text-amber/90 sm:text-xs"
-          >
-            {site.school} · {site.role}
-          </motion.p>
-
           <motion.h1
             id="hero-baslik"
             variants={fadeUp}
             transition={{ duration: 1.1, ease }}
-            className="mt-5 font-serif text-[clamp(3rem,10vw,6.75rem)] leading-[0.92] tracking-[-0.02em] text-cream"
+            className="font-serif text-[clamp(3rem,10vw,6.75rem)] leading-[0.92] tracking-[-0.02em] text-cream"
           >
-            Abdulkadir
+            A.Kadir
             <br />
             <span className="italic text-amber-soft">Demir</span>
           </motion.h1>
