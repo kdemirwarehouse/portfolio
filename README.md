@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdulkadir Demir — Portfolyo
 
-## Getting Started
+Kişisel portfolyo sitesi. Next.js (App Router), TypeScript, Tailwind CSS ve Framer Motion ile hazırlandı. GitHub projeleri sunucu tarafında GitHub API'den çekilir ve saatlik önbelleklenir.
 
-First, run the development server:
+## Çalıştırma
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # üretim derlemesi
+npm run start    # derlenmiş siteyi çalıştırır
+npm run lint     # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env` dosyası gerekmez; site token kullanmaz.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## İçerik nerede değiştirilir?
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Tüm kişisel bilgiler `src/config/site.ts` içindedir:
 
-## Learn More
+- `name`, `school`, `role`, `tagline`, `intro`: başlık ve tanıtım metinleri.
+- `email`: iletişim bölümündeki e-posta (şu an yer tutucu: `eposta@ornek.com`).
+- `interests`, `technologies`: Hakkımda bölümündeki ilgi alanları ve teknoloji listesi.
+- `githubUsername`: projelerin çekildiği GitHub hesabı.
 
-To learn more about Next.js, take a look at the following resources:
+### Öne çıkan projeler
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`src/config/site.ts` içindeki `featuredRepos` dizisine GitHub'daki **tam repo adlarını** yazın. Dizideki sıra korunur ve bu repolar projeler bölümünün en üstünde daha büyük kartlarla gösterilir:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+featuredRepos: ["aegisgraph", "smart-locker-ml-project", "mardin-audio-guide"],
+```
 
-## Deploy on Vercel
+Repo adı yanlış yazılırsa o repo öne çıkanlarda görünmez, normal listeye düşer. Fork'lar ve `kdemirwarehouse` profil reposu her zaman dışarıda bırakılır.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## GitHub API ve hata durumu
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projeler `https://api.github.com/users/kdemirwarehouse/repos?per_page=100&sort=updated` adresinden sunucu tarafında, `next: { revalidate: 3600 }` ile çekilir. API hata verirse veya istek limiti dolarsa sayfa çökmez; "Projeler şu an yüklenemedi" mesajı ve GitHub profiline bir bağlantı gösterilir.
+
+## Yapı
+
+```
+src/
+  app/            layout (fontlar, metadata, OG), page, globals.css, icon
+  components/     hero, projeler, filtreli liste, kartlar, hakkımda, iletişim, footer
+  config/site.ts  kişisel bilgiler ve öne çıkan projeler
+  lib/github.ts   GitHub veri katmanı ve göreli tarih biçimlendirme
+  lib/languages.ts dil renkleri
+public/me.jpg     hero ve Open Graph fotoğrafı
+```
+
+## Ortam değişkenleri
+
+`NEXT_PUBLIC_SITE_URL` (isteğe bağlı): Open Graph ve canonical adresler için site URL'si. Verilmezse `https://kdemirwarehouse.vercel.app` kullanılır. Yayın adresiniz değişince bu değeri ayarlayın ya da `src/app/layout.tsx` içindeki varsayılanı güncelleyin.
