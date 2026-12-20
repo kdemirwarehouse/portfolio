@@ -1,7 +1,12 @@
+"use client";
+
 import { site } from "@/config/site";
+import { useLang } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
 
 export function Contact() {
+  const { t } = useLang();
+
   return (
     <section
       id="iletisim"
@@ -20,15 +25,16 @@ export function Contact() {
           />
           <Reveal className="relative">
             <p className="kicker-line font-mono text-[0.7rem] uppercase tracking-[0.3em] text-amber/90">
-              02 — İletişim
+              {t.contact.kicker}
             </p>
             <h2
               id="iletisim-baslik"
               className="mt-5 max-w-2xl font-serif text-4xl leading-[1.02] tracking-[-0.01em] text-cream sm:text-5xl lg:text-6xl"
             >
-              Bir proje ya da
+              {t.contact.titleLine1}
               <br />
-              <span className="italic text-amber-soft">sohbet için</span> buradayım.
+              <span className="italic text-amber-soft">{t.contact.titleItalic}</span>{" "}
+              {t.contact.titleLine3}
             </h2>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">

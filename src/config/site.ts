@@ -1,19 +1,10 @@
 export const site = {
   name: "A.Kadir Demir",
   shortName: "kdemir",
-  role: "Forward Deployed Engineer",
-  tagline: "Forward Deployed Engineer",
-  intro:
-    "Fırat Üniversitesi'nde Yazılım Mühendisliği 2. sınıf öğrencisiyim. Makine öğrenmesi modelleri, bilgisayarlı görü ve temiz yazılım mimarisi üzerine projeler geliştiriyorum.",
   githubUsername: "kdemirwarehouse",
   githubUrl: "https://github.com/kdemirwarehouse",
   // TODO: Gerçek e-posta adresiyle değiştirin
   email: "eposta@ornek.com",
-  interests: [
-    "Yapay Zekâ / Makine Öğrenmesi",
-    "Görüntü İşleme",
-    "Yazılım Mimarisi",
-  ],
   technologies: [
     "Python",
     "C#",

@@ -18,10 +18,9 @@ npm run lint     # ESLint
 
 Tüm kişisel bilgiler `src/config/site.ts` içindedir:
 
-- `name`, `role`, `tagline`, `intro`: başlık ve tanıtım metinleri.
+- `name`, `email`, `githubUsername`: isim, e-posta ve GitHub hesabı.
 - `email`: iletişim bölümündeki e-posta (şu an yer tutucu: `eposta@ornek.com`).
 - `interests`, `technologies`: Hakkımda bölümündeki ilgi alanları ve teknoloji listesi.
-- `githubUsername`: projelerin çekildiği GitHub hesabı.
 
 ### Öne çıkan projeler
 
@@ -43,7 +42,7 @@ Projeler `https://api.github.com/users/kdemirwarehouse/repos?per_page=100&sort=u
 src/
   app/            layout (fontlar, metadata, OG), page, globals.css, icon
   components/     hero, projeler, filtreli liste, kartlar, hakkımda, iletişim, footer
-  config/site.ts  kişisel bilgiler ve öne çıkan projeler
+  config/site.ts  isim, e-posta, teknolojiler, öne çıkan projeler\n  i18n/           TR/EN sözlükleri\n  components/     language-provider (dil durumu ve değiştirici)
   lib/github.ts   GitHub veri katmanı ve göreli tarih biçimlendirme
   lib/languages.ts dil renkleri
 public/me.jpg     hero ve Open Graph fotoğrafı

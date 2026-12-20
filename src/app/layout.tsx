@@ -2,6 +2,7 @@
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
+import { LanguageProvider } from "@/components/language-provider";
 import { Spotlight } from "@/components/spotlight";
 import { site } from "@/config/site";
 
@@ -22,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://kdemirwarehouse.vercel.app";
 
-const description = `${site.name} — ${site.tagline}`;
+const description = `${site.name} — Forward Deployed Engineer.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,9 +34,11 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "A.Kadir Demir",
+    "Abdulkadir Demir",
     "kdemirwarehouse",
-    "yazılım mühendisliği",
+    "Forward Deployed Engineer",
     "portfolyo",
+    "yazılım geliştirici",
     "yapay zekâ",
     "makine öğrenmesi",
     "görüntü işleme",
@@ -81,10 +84,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           İçeriğe geç
         </a>
-        <MotionProvider>
-          <Spotlight />
-          {children}
-        </MotionProvider>
+        <LanguageProvider>
+          <MotionProvider>
+            <Spotlight />
+            {children}
+          </MotionProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

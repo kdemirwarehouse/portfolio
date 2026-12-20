@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/config/site";
+import { useLang } from "@/components/language-provider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -13,6 +14,7 @@ const fadeUp = {
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const { t } = useLang();
 
   return (
     <section
@@ -49,7 +51,7 @@ export function Hero() {
           >
             <Image
               src="/me.jpg"
-              alt="A.Kadir Demir'in karanlık bir odada masa lambasının sıcak ışığı altında çekilmiş portresi"
+              alt={t.hero.photoAlt}
               fill
               priority
               sizes="(max-width: 640px) 76vw, (max-width: 1024px) 384px, 480px"
@@ -93,9 +95,9 @@ export function Hero() {
           <motion.p
             variants={fadeUp}
             transition={{ duration: 1, ease }}
-            className="mx-auto mt-7 max-w-md text-pretty text-sm leading-relaxed text-cream-dim sm:text-base lg:mx-0"
+            className="mx-auto mt-7 max-w-md font-mono text-sm uppercase tracking-[0.3em] text-amber/90 sm:text-base lg:mx-0"
           >
-            {site.tagline}
+            Forward Deployed Engineer
           </motion.p>
 
           <motion.div
@@ -107,7 +109,7 @@ export function Hero() {
               href="#projeler"
               className="group inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-amber-soft transition-all duration-500 hover:border-amber/70 hover:bg-amber/15 hover:shadow-[0_0_40px_-8px_rgba(232,184,107,0.45)]"
             >
-              Projeleri gör
+              {t.hero.cta}
               <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-0.5">
                 ↓
               </span>
@@ -118,7 +120,7 @@ export function Hero() {
               rel="noopener noreferrer"
               className="font-mono text-xs uppercase tracking-[0.2em] text-muted underline-offset-8 transition-colors duration-500 hover:text-cream hover:underline"
             >
-              GitHub
+              {t.hero.github}
             </a>
           </motion.div>
         </motion.div>
@@ -127,13 +129,13 @@ export function Hero() {
       {/* Scroll cue */}
       <motion.a
         href="#hakkimda"
-        aria-label="Aşağı kaydır: Hakkımda bölümüne git"
+        aria-label={t.hero.scrollLabel}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors duration-500 hover:text-amber sm:flex"
         initial={reduce ? undefined : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 1.8 }}
       >
-        Kaydır
+        {t.hero.scroll}
         <span className="relative block h-10 w-px overflow-hidden bg-amber/15">
           <motion.span
             className="absolute left-0 top-0 block h-4 w-px bg-amber"
