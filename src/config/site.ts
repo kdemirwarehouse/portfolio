@@ -3,7 +3,8 @@ export const site = {
   shortName: "kdemir",
   githubUsername: "kdemirwarehouse",
   githubUrl: "https://github.com/kdemirwarehouse",
-  email: "demirabdulkadir04@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/demirabdulkadir",
+  email:"demirabdulkadir04@gmail.com",
   technologies: [
     "Python",
     "C#",

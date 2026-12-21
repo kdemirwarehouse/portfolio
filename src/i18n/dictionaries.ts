@@ -82,6 +82,7 @@ const tr = {
   footer: {
     tagline: "Masa lambası ışığında, Next.js ile",
     github: "GitHub ↗",
+    linkedin: "LinkedIn ↗",
   },
   time: {
     justNow: "az önce",
@@ -168,6 +169,7 @@ const en: Dictionary = {
   footer: {
     tagline: "Built with Next.js under lamplight",
     github: "GitHub ↗",
+    linkedin: "LinkedIn ↗",
   },
   time: {
     justNow: "just now",

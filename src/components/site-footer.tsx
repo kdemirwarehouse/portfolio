@@ -16,14 +16,24 @@ export function SiteFooter() {
           <span aria-hidden className="h-1 w-1 rounded-full bg-amber/80" />
           {t.footer.tagline}
         </p>
-        <a
-          href={site.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors duration-500 hover:text-amber-soft"
-        >
-          {t.footer.github}
-        </a>
+        <div className="flex items-center gap-6">
+          <a
+            href={site.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-500 hover:text-amber-soft"
+          >
+            {t.footer.github}
+          </a>
+          <a
+            href={site.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-500 hover:text-amber-soft"
+          >
+            {t.footer.linkedin}
+          </a>
+        </div>
       </div>
     </footer>
   );
