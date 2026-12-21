@@ -3,8 +3,7 @@ export const site = {
   shortName: "kdemir",
   githubUsername: "kdemirwarehouse",
   githubUrl: "https://github.com/kdemirwarehouse",
-  // TODO: Gerçek e-posta adresiyle değiştirin
-  email: "eposta@ornek.com",
+  email: "demirabdulkadir04@gmail.com",
   technologies: [
     "Python",
     "C#",

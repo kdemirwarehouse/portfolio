@@ -19,7 +19,7 @@ npm run lint     # ESLint
 Tüm kişisel bilgiler `src/config/site.ts` içindedir:
 
 - `name`, `email`, `githubUsername`: isim, e-posta ve GitHub hesabı.
-- `email`: iletişim bölümündeki e-posta (şu an yer tutucu: `eposta@ornek.com`).
+- `email`: iletişim bölümündeki e-posta.
 - `interests`, `technologies`: Hakkımda bölümündeki ilgi alanları ve teknoloji listesi.
 
 ### Öne çıkan projeler
