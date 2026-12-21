@@ -59,6 +59,20 @@ export function Contact() {
                   ↗
                 </span>
               </a>
+              <a
+                href={site.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-cream-dim transition-all duration-500 hover:border-amber/40 hover:text-cream"
+              >
+                linkedin.com/in/demirabdulkadir
+                <span
+                  aria-hidden
+                  className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
+              </a>
             </div>
           </Reveal>
         </div>
