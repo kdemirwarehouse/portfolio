@@ -1,6 +1,6 @@
-﻿# A.Kadir Demir — Portfolyo
+# A.Kadir Demir — Portfolyo
 
-Kişisel portfolyo sitesi. Next.js (App Router), TypeScript, Tailwind CSS ve Framer Motion ile hazırlandı. GitHub projeleri sunucu tarafında GitHub API'den çekilir ve saatlik önbelleklenir.
+Kişisel portfolyo sitesi. Next.js (App Router), TypeScript, Tailwind CSS ve Framer Motion ile hazırlandı. Ana sayfadaki dört proje ve proje detayları yerel içerikten üretilir. `/projeler` arşivi GitHub API üzerinden sunucuda alınır ve saatlik önbelleklenir.
 
 ## Çalıştırma
 
@@ -16,37 +16,22 @@ npm run lint     # ESLint
 
 ## İçerik nerede değiştirilir?
 
-Tüm kişisel bilgiler `src/config/site.ts` içindedir:
+- `src/config/site.ts` isim, iletişim bilgileri ve teknoloji listesini içerir.
+- `src/i18n/dictionaries.ts` Türkçe ve İngilizce giriş, ilgi alanları ve arayüz metinlerini içerir.
+- `src/config/projects.ts` ana sayfadaki kartların sırasını ve `/projeler/[slug]` sayfalarının içeriğini belirler.
+- `public/projects/` proje ekran görüntülerini içerir. Portre için `public/me-hero.jpg` ve `public/me-hero-mobile.jpg` kullanılır.
 
-- `name`, `email`, `githubUsername`: isim, e-posta ve GitHub hesabı.
-- `email`: iletişim bölümündeki e-posta.
-- `interests`, `technologies`: Hakkımda bölümündeki ilgi alanları ve teknoloji listesi.
+### Öne çıkan proje ekleme
 
-### Öne çıkan projeler
+`projects` dizisine benzersiz bir `slug`, GitHub depo adı, ekran görüntüsü yolu, teknolojiler ve iki dilde proje öyküsü ekleyin. Çalışan bir demo varsa `demo` alanına adresini yazın. Kart ve detay sayfası aynı kaydı kullanır. Performans sonuçlarını güncellerken değerlendirme koşullarını da belirtin.
 
-`src/config/site.ts` içindeki `featuredRepos` dizisine GitHub'daki **tam repo adlarını** yazın. Dizideki sıra korunur ve bu repolar projeler bölümünün en üstünde daha büyük kartlarla gösterilir:
+### Arşiv
 
-```ts
-featuredRepos: ["aegisgraph", "smart-locker-ml-project", "mardin-audio-guide"],
-```
-
-Repo adı yanlış yazılırsa o repo öne çıkanlarda görünmez, normal listeye düşer. Fork'lar ve `kdemirwarehouse` profil reposu her zaman dışarıda bırakılır.
+`/projeler` sayfası ilk açılışta 12 kart gösterir. Arama, yüklenen tüm depoların adını, açıklamasını ve etiketlerini tarar. Fork'lar ve profil deposu hariç tutulur. GitHub açıklamaları özgün dilinde gösterilir.
 
 ## GitHub API ve hata durumu
 
 Projeler `https://api.github.com/users/kdemirwarehouse/repos?per_page=100&sort=updated` adresinden sunucu tarafında, `next: { revalidate: 3600 }` ile çekilir. API hata verirse veya istek limiti dolarsa sayfa çökmez; "Projeler şu an yüklenemedi" mesajı ve GitHub profiline bir bağlantı gösterilir.
-
-## Yapı
-
-```
-src/
-  app/            layout (fontlar, metadata, OG), page, globals.css, icon
-  components/     hero, projeler, filtreli liste, kartlar, hakkımda, iletişim, footer
-  config/site.ts  isim, e-posta, teknolojiler, öne çıkan projeler\n  i18n/           TR/EN sözlükleri\n  components/     language-provider (dil durumu ve değiştirici)
-  lib/github.ts   GitHub veri katmanı ve göreli tarih biçimlendirme
-  lib/languages.ts dil renkleri
-public/me.jpg     hero ve Open Graph fotoğrafı
-```
 
 ## Ortam değişkenleri
 
