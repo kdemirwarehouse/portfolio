@@ -20,6 +20,11 @@ const tr = {
   },
   projects: {
     kicker: "00 — Projeler",
+    problem: "Sorun",
+    solution: "Yaklaşımım",
+    outcome: "Sonuç",
+    expand: "Tam boyutta aç",
+    details: "Projeyi incele",
     titleLine1: "Lambanın altındaki",
     titleItalic: "işler.",
     description:
@@ -110,6 +115,11 @@ const en: Dictionary = {
   },
   projects: {
     kicker: "00 — Projects",
+    problem: "Problem",
+    solution: "My approach",
+    outcome: "Outcome",
+    expand: "Open full size",
+    details: "View project",
     titleLine1: "Work under",
     titleItalic: "the lamplight.",
     description:
