@@ -35,7 +35,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-baslik"
-      className="relative isolate flex min-h-svh flex-col justify-center overflow-clip px-5 pb-10 pt-28 sm:px-10 sm:pt-20 lg:px-16 lg:pb-28 lg:pt-24"
+      className="hero relative isolate flex min-h-svh flex-col justify-center overflow-clip px-5 pb-10 pt-28 sm:px-10 sm:pt-20 lg:px-16 lg:pb-28 lg:pt-24"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* Photo — mobile: top, desktop: right */}
@@ -47,17 +47,13 @@ export function Hero() {
               background:
                 "radial-gradient(circle, rgba(232,184,107,0.28) 0%, rgba(232,184,107,0.10) 38%, transparent 68%)",
             }}
-            initial={reduce ? undefined : { opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 2.8, delay: 0.35, ease }}
           />
           <motion.div
             className="hero-photo-mask relative aspect-[1.13] w-full lg:aspect-square"
-            initial={
-              reduce
-                ? undefined
-                : { opacity: 0, filter: "brightness(0.08) saturate(0.5) sepia(0.35)", scale: 1.04 }
-            }
+            initial={{ opacity: 0, filter: "brightness(0.08) saturate(0.5) sepia(0.35)", scale: 1.04 }}
             animate={{
               opacity: 1,
               filter: "brightness(1) saturate(1) sepia(0)",
@@ -153,7 +149,7 @@ export function Hero() {
         href="#projeler"
         aria-label={t.hero.scrollLabel}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors duration-500 hover:text-amber lg:flex"
-        initial={reduce ? undefined : { opacity: 0 }}
+        initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 1.8 }}
       >

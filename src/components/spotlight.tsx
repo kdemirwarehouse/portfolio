@@ -22,12 +22,10 @@ export function Spotlight() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [reduce, x, y]);
 
-  if (reduce) return null;
-
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden md:block"
+      className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden md:motion-safe:block"
     >
       <motion.div
         className="absolute h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-screen"

@@ -127,6 +127,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero [style] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
   .grain::after {
     animation: none;
   }
