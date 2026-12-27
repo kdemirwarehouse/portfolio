@@ -11,7 +11,8 @@ import { ProjectCard } from "@/components/project-card";
 type SortMode = "language" | "search";
 
 function normalize(text: string) {
-  return text.toLocaleLowerCase("tr");
+  // Match Turkish dotted/dotless I as well as English repository names.
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
 }
 
 export function ProjectsClient({
@@ -217,7 +218,7 @@ function ProjectsExplorer({
                 setSort(event.target.value.trim() ? "search" : "language");
               }}
               placeholder={t.explorer.searchPlaceholder}
-              className="w-full rounded-full border border-line bg-night-soft/70 py-2.5 pl-10 pr-4 font-mono text-xs text-cream placeholder:text-muted/80 transition-colors duration-500 focus:border-amber/50 focus:outline-none"
+              className="w-full rounded-full border border-line bg-night-soft/70 py-3 pl-10 pr-4 font-mono text-base sm:text-sm text-cream placeholder:text-muted/80 transition-colors duration-500 focus:border-amber/50 focus:outline-none"
             />
           </div>
 
@@ -225,12 +226,10 @@ function ProjectsExplorer({
             className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted"
             aria-live="polite"
           >
-            {language === "*"
-              ? fill(t.explorer.count, { count: filtered.length })
-              : fill(t.explorer.countWithLang, {
-                  count: filtered.length,
-                  lang: language,
-                })}
+            {fill(filtered.length === 1 ? t.explorer.countOne : t.explorer.count, {
+              count: filtered.length,
+            })}
+            {language !== "*" && <span lang="en"> · {language}</span>}
           </p>
         </div>
       </div>
@@ -313,8 +312,9 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
+      lang={color ? "en" : undefined}
       aria-pressed={active}
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-all duration-500 ${
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3 py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-all duration-500 ${
         active
           ? "border-amber/60 bg-amber/15 text-amber-soft shadow-[0_0_28px_-10px_rgba(232,184,107,0.6)]"
           : "border-line bg-night-soft/40 text-cream-dim hover:border-amber/35 hover:text-cream"

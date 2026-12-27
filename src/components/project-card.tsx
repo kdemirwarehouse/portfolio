@@ -85,7 +85,7 @@ export function ProjectCard({
 
       <div className="relative flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             {featured && (
               <p className="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.28em] text-amber/90">
                 {t.card.featured}
@@ -118,7 +118,7 @@ export function ProjectCard({
         </div>
 
         <p
-          className={`mt-4 text-pretty leading-relaxed text-cream-dim ${
+          className={`mt-4 text-pretty [overflow-wrap:anywhere] leading-relaxed text-cream-dim ${
             featured
               ? "max-w-2xl text-sm sm:text-base"
               : "line-clamp-3 text-[0.82rem]"
@@ -132,7 +132,7 @@ export function ProjectCard({
             {visibleTopics.map((topic) => (
               <li
                 key={topic}
-                className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[0.65rem] lowercase tracking-wide text-muted transition-colors duration-500 group-hover:text-cream-dim"
+                className="max-w-full rounded-full border border-line px-2.5 [overflow-wrap:anywhere] py-0.5 font-mono text-[0.65rem] lowercase tracking-wide text-muted transition-colors duration-500 group-hover:text-cream-dim"
               >
                 #{topic}
               </li>
@@ -169,7 +169,7 @@ export function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={fill(t.card.githubAria, { name: repo.name })}
-              className="relative z-10 inline-flex items-center gap-1.5 text-cream-dim transition-colors duration-500 hover:text-amber-soft"
+              className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-cream-dim transition-colors duration-500 hover:text-amber-soft"
             >
               <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
@@ -182,7 +182,7 @@ export function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={fill(t.card.demoAria, { name: repo.name })}
-                className="relative z-10 inline-flex items-center gap-1.5 text-amber-soft transition-colors duration-500 hover:text-amber"
+                className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-amber-soft transition-colors duration-500 hover:text-amber"
               >
                 <ExternalIcon />
                 {t.card.liveDemo}
