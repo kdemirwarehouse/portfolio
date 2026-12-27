@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectArchive() {
-  return <ProjectsClient result={await getRepos()} featuredNames={[]} />;
+  return <ProjectsClient result={await getRepos()} />;
 }

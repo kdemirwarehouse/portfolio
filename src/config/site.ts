@@ -4,7 +4,7 @@ export const site = {
   githubUsername: "kdemirwarehouse",
   githubUrl: "https://github.com/kdemirwarehouse",
   linkedinUrl: "https://www.linkedin.com/in/demirabdulkadir",
-  email:"demirabdulkadir04@gmail.com",
+  email: "demirabdulkadir04@gmail.com",
   technologies: [
     "Python",
     "C#",
@@ -22,13 +22,5 @@ export const site = {
     "Docker",
     "TypeScript",
     "React / Next.js",
-  ],
-  /** Öne çıkan projeler: GitHub'daki tam repo adlarını buraya yazın. Sıra korunur. */
-  featuredRepos: [
-    "aegisgraph",
-    "smart-locker-ml-project",
-    "mardin-audio-guide",
-    "object-track-first",
-    "YMH219-ImageClassifier",
   ],
 } as const;

@@ -27,8 +27,6 @@ const tr = {
     details: "Projeyi incele",
     titleLine1: "Lambanın altındaki",
     titleItalic: "işler.",
-    description:
-      "GitHub'daki herkese açık depolarım doğrudan API üzerinden çekilir. Fork'lar hariç, en son güncellenenler önce.",
     errorTitle: "Projeler şu an yüklenemedi.",
     errorHint:
       "Biraz sonra tekrar dene ya da doğrudan GitHub profilime göz at.",
@@ -50,14 +48,11 @@ const tr = {
     featured: "Öne çıkanlar",
     allProjects: "Tüm projeler",
     more: "Daha fazla göster",
-    projectsOnly: "Projeler",
     emptyTitle: "Aramanla eşleşen bir proje yok.",
     emptyHint: "Farklı bir kelime dene ya da filtreyi “Tümü” yap.",
     clear: "Filtreleri temizle",
   },
   card: {
-    featured: "Öne çıkan",
-    noDescription: "Bu proje için henüz bir açıklama eklenmemiş.",
     starsOne: "1 yıldız",
     starsMany: "{count} yıldız",
     topicsAria: "Konu etiketleri",
@@ -122,8 +117,6 @@ const en: Dictionary = {
     details: "View project",
     titleLine1: "Work under",
     titleItalic: "the lamplight.",
-    description:
-      "My public GitHub repositories are pulled straight from the API. Forks excluded, most recently updated first.",
     errorTitle: "Projects couldn't be loaded right now.",
     errorHint: "Try again in a moment, or browse my GitHub profile directly.",
     errorReasons: {
@@ -144,14 +137,11 @@ const en: Dictionary = {
     featured: "Featured",
     allProjects: "All projects",
     more: "Show more",
-    projectsOnly: "Projects",
     emptyTitle: "No project matches your search.",
     emptyHint: "Try another word or switch the filter back to “All”.",
     clear: "Clear filters",
   },
   card: {
-    featured: "Featured",
-    noDescription: "No description has been added for this project yet.",
     starsOne: "1 star",
     starsMany: "{count} stars",
     topicsAria: "Topic tags",

@@ -36,15 +36,13 @@ function ExternalIcon() {
 
 export function ProjectCard({
   repo,
-  featured = false,
   index = 0,
 }: {
   repo: RepoListItem;
-  featured?: boolean;
   index?: number;
 }) {
   const { lang, t } = useLang();
-  const visibleTopics = repo.topics.slice(0, featured ? 6 : 3);
+  const visibleTopics = repo.topics.slice(0, 3);
   const hiddenTopics = repo.topics.length - visibleTopics.length;
   const starLabel =
     repo.stargazers_count === 1
@@ -61,9 +59,7 @@ export function ProjectCard({
         delay: Math.min(index * 0.04, 0.32),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-night-soft/70 transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-amber/45 hover:shadow-[0_24px_60px_-28px_rgba(232,184,107,0.45),0_0_0_1px_rgba(232,184,107,0.08)] ${
-        featured ? "p-7 sm:p-8" : "p-5 sm:p-6"
-      }`}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-night-soft/70 transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-amber/45 hover:shadow-[0_24px_60px_-28px_rgba(232,184,107,0.45),0_0_0_1px_rgba(232,184,107,0.08)] p-5 sm:p-6"
     >
       {/* Warm lamp glow on hover */}
       <div
@@ -86,16 +82,7 @@ export function ProjectCard({
       <div className="relative flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 [overflow-wrap:anywhere]">
-            {featured && (
-              <p className="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.28em] text-amber/90">
-                {t.card.featured}
-              </p>
-            )}
-            <h3
-              className={`font-serif leading-tight tracking-[-0.01em] text-cream ${
-                featured ? "text-3xl sm:text-4xl" : "text-2xl"
-              }`}
-            >
+            <h2 className="font-serif text-2xl leading-tight tracking-[-0.01em] text-cream">
               <a
                 href={repo.html_url}
                 target="_blank"
@@ -104,7 +91,7 @@ export function ProjectCard({
               >
                 {repo.name}
               </a>
-            </h3>
+            </h2>
           </div>
           {repo.stargazers_count > 0 && (
             <span
@@ -117,15 +104,11 @@ export function ProjectCard({
           )}
         </div>
 
-        <p
-          className={`mt-4 text-pretty [overflow-wrap:anywhere] leading-relaxed text-cream-dim ${
-            featured
-              ? "max-w-2xl text-sm sm:text-base"
-              : "line-clamp-3 text-[0.82rem]"
-          }`}
-        >
-          {repo.description ?? t.card.noDescription}
-        </p>
+        {repo.description && (
+          <p className="mt-4 line-clamp-3 text-[0.82rem] leading-relaxed text-pretty text-cream-dim [overflow-wrap:anywhere]">
+            {repo.description}
+          </p>
+        )}
 
         {visibleTopics.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t.card.topicsAria}>
