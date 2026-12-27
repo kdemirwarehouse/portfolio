@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import type { RepoListItem, ReposResult } from "@/lib/github";
@@ -23,14 +24,23 @@ export function ProjectsClient({
   featuredNames: readonly string[];
 }) {
   const { t } = useLang();
+  const archive = featuredNames.length === 0;
 
   return (
     <section
       id="projeler"
       aria-labelledby="projeler-baslik"
-      className="relative scroll-mt-10 px-6 py-24 sm:px-10 lg:px-16 lg:py-32"
+      className="relative scroll-mt-10 px-5 pt-32 pb-20 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-6xl">
+        {archive ? (
+          <>
+            <Link href="/#projeler" className="inline-flex min-h-11 items-center text-xs text-amber-soft hover:underline">
+              ← {t.explorer.featured}
+            </Link>
+            <h1 className="mt-4 font-serif text-5xl sm:text-7xl">{t.explorer.allProjects}</h1>
+          </>
+        ) : (
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -58,8 +68,9 @@ export function ProjectsClient({
             </p>
           </div>
         </motion.div>
+        )}
 
-        <div className="mt-14">
+        <div className="mt-8">
           {result.ok ? (
             <ProjectsExplorer repos={result.repos} featuredNames={featuredNames} />
           ) : (
@@ -110,6 +121,7 @@ function ProjectsExplorer({
   const { t } = useLang();
   const [language, setLanguage] = useState<string>("*");
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(12);
   const [sort, setSort] = useState<SortMode>("language");
 
   const allLabel = t.explorer.all;
@@ -172,7 +184,7 @@ function ProjectsExplorer({
         >
           <FilterChip
             active={language === "*"}
-            onClick={() => setLanguage("*")}
+            onClick={() => { setLanguage("*"); setLimit(12); }}
             label={allLabel}
             count={repos.length}
           />
@@ -180,7 +192,7 @@ function ProjectsExplorer({
             <FilterChip
               key={lang}
               active={language === lang}
-              onClick={() => setLanguage(lang)}
+              onClick={() => { setLanguage(lang); setLimit(12); }}
               label={lang}
               count={repos.filter((r) => r.language === lang).length}
               color={languageColor(lang)}
@@ -214,6 +226,7 @@ function ProjectsExplorer({
               type="search"
               value={query}
               onChange={(event) => {
+                setLimit(12);
                 setQuery(event.target.value);
                 setSort(event.target.value.trim() ? "search" : "language");
               }}
@@ -282,10 +295,19 @@ function ProjectsExplorer({
                     : t.explorer.projectsOnly}
                 </h3>
                 <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {rest.map((repo, index) => (
+                  {rest.slice(0, limit).map((repo, index) => (
                     <ProjectCard key={repo.id} repo={repo} index={index} />
                   ))}
                 </div>
+                {rest.length > limit && (
+                  <button
+                    type="button"
+                    onClick={() => setLimit(limit + 12)}
+                    className="mx-auto mt-10 flex min-h-12 items-center rounded-full border border-amber/40 px-6 text-sm text-amber-soft hover:bg-amber/10"
+                  >
+                    {t.explorer.more} ↓
+                  </button>
+                )}
               </div>
             )}
           </motion.div>
