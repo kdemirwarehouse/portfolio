@@ -1,11 +1,21 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import type { RepoListItem } from "@/lib/github";
 import { languageColor } from "@/lib/languages";
 import { relativeTime } from "@/lib/time";
 import { fill } from "@/i18n/dictionaries";
 import { useLang } from "@/components/language-provider";
+
+// The archive can be cached for an hour. Hydrate with a stable date first.
+const subscribe = () => () => {};
+
+function LastPush({ iso }: { iso: string }) {
+  const { lang } = useLang();
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  return <time dateTime={iso}>{hydrated ? relativeTime(iso, lang) : iso.slice(0, 10)}</time>;
+}
 
 function StarIcon() {
   return (
@@ -41,7 +51,7 @@ export function ProjectCard({
   repo: RepoListItem;
   index?: number;
 }) {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const visibleTopics = repo.topics.slice(0, 3);
   const hiddenTopics = repo.topics.length - visibleTopics.length;
   const starLabel =
@@ -143,7 +153,7 @@ export function ProjectCard({
                 {repo.language}
               </span>
             )}
-            <span>{relativeTime(repo.pushed_at, lang)}</span>
+            <LastPush iso={repo.pushed_at} />
           </div>
 
           <div className="flex items-center gap-4">
