@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://kdemirwarehouse.vercel.app";
 
-const description = `${site.name} — Forward Deployed Engineer.`;
+const description = `${site.name} — Forward Deployed Engineer. Fintech ve bankacılık için yapay zekâ, açıklanabilir modeller ve yazılım projeleri.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

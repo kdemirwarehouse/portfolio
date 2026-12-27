@@ -12,10 +12,11 @@ const tr = {
   hero: {
     photoAlt:
       "A.Kadir Demir'in karanlık bir odada masa lambasının sıcak ışığı altında çekilmiş portresi",
+    intro: "Fintech ve bankacılık sistemlerine odaklanıyorum. Sahada ekiplerle birlikte sorunu tanımlıyor, yapay zekâ ve yazılım mühendisliğini bir araya getirerek ilk prototipten üretime kadar çözümü geliştiriyorum.",
     cta: "Projeleri gör",
     github: "GitHub",
     scroll: "Kaydır",
-    scrollLabel: "Aşağı kaydır: Hakkımda bölümüne git",
+    scrollLabel: "Aşağı kaydır: Projeler bölümüne git",
   },
   projects: {
     kicker: "00 — Projeler",
@@ -64,12 +65,8 @@ const tr = {
     titleLine1: "Kod, ışık ve",
     titleItalic: "merak.",
     intro:
-      "Karmaşık problemleri gerçek kullanıcının yanında çözmeyi seviyorum: ihtiyacı yerinde anlamak, hızlı bir prototip kurmak ve onu üretimde güvenle çalışan bir sisteme dönüştürmek. Yapay zekâ, görüntü işleme ve yazılım mimarisi bu işte kullandığım araçlar.",
-    interests: [
-      "Yapay Zekâ / Makine Öğrenmesi",
-      "Görüntü İşleme",
-      "Yazılım Mimarisi",
-    ],
+      "Bir banka işlemi neden şüpheli görünüyor? Bir modelin bu karara nasıl vardığını, onu inceleyen kişinin anlayabilmesi benim için önemli. Bu yüzden açıklanabilir yapay zekâ (XAI) üzerine çalışıyorum. Bilgisayarlı görü, öneri sistemleri ve RAG ile desteklenen dil modelleri de ilgi alanlarım arasında.",
+    interests: ["Kaggle", "Açık kaynak", "RAG / LLM"],
     technologiesHeading: "Kullandığım teknolojiler",
     technologiesAria: "Teknoloji listesi",
   },
@@ -104,10 +101,11 @@ const en: Dictionary = {
   hero: {
     photoAlt:
       "Portrait of A.Kadir Demir in a dark room, lit by the warm glow of a desk lamp",
+    intro: "I focus on fintech and banking systems. I work alongside teams to understand what gets in their way, then combine AI and software engineering to take a solution from prototype to production.",
     cta: "See projects",
     github: "GitHub",
     scroll: "Scroll",
-    scrollLabel: "Scroll down to the About section",
+    scrollLabel: "Scroll down to the Projects section",
   },
   projects: {
     kicker: "00 — Projects",
@@ -155,8 +153,8 @@ const en: Dictionary = {
     titleLine1: "Code, light and",
     titleItalic: "curiosity.",
     intro:
-      "I like solving messy, real-world problems next to the people who live with them: understanding the need on site, shipping a working prototype fast, and turning it into a system that holds up in production. AI, computer vision and software architecture are the tools I reach for.",
-    interests: ["AI / Machine Learning", "Computer Vision", "Software Architecture"],
+      "What makes a bank transaction look suspicious? I want the person reviewing it to understand how a model reached that conclusion. That’s why I work on explainable AI (XAI). I’m also interested in computer vision, recommendation systems and language models with retrieval-augmented generation.",
+    interests: ["Kaggle", "Open source", "RAG / LLM"],
     technologiesHeading: "Tools I work with",
     technologiesAria: "Technology list",
   },

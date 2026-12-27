@@ -35,11 +35,11 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-baslik"
-      className="relative isolate flex min-h-svh flex-col justify-center px-6 pb-16 pt-24 sm:px-10 lg:px-16 lg:pb-20 lg:pt-24"
+      className="relative isolate flex min-h-svh flex-col justify-center overflow-clip px-5 pb-10 pt-20 sm:px-10 lg:px-16 lg:pb-28 lg:pt-24"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* Photo — mobile: top, desktop: right */}
-        <div className="relative order-1 mx-auto w-full max-w-[19rem] sm:max-w-sm lg:order-2 lg:max-w-[30rem] lg:justify-self-end">
+        <div className="relative order-1 mx-auto w-full max-w-[min(82vw,38svh,23rem)] lg:order-2 lg:max-w-[32rem] lg:justify-self-end">
           <motion.div
             aria-hidden
             className="absolute inset-[-18%] -z-10 rounded-full"
@@ -52,7 +52,7 @@ export function Hero() {
             transition={{ duration: 2.8, delay: 0.35, ease }}
           />
           <motion.div
-            className="hero-photo-mask relative aspect-square w-full"
+            className="hero-photo-mask relative aspect-[1.13] w-full lg:aspect-square"
             initial={
               reduce
                 ? undefined
@@ -97,25 +97,34 @@ export function Hero() {
             id="hero-baslik"
             variants={fadeUp}
             transition={{ duration: 1.1, ease }}
-            className="font-serif text-[clamp(3rem,10vw,6.75rem)] leading-[0.92] tracking-[-0.02em] text-cream"
+            className="font-serif text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.92] tracking-[-0.02em] text-cream"
           >
             A.Kadir
-            <br />
+            <br className="hidden lg:block" />{" "}
             <span className="italic text-amber-soft">Demir</span>
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
             transition={{ duration: 1, ease }}
-            className="mx-auto mt-7 max-w-md font-mono text-sm uppercase tracking-[0.3em] text-amber/90 sm:text-base lg:mx-0"
+            lang="en"
+            className="mx-auto mt-5 font-mono text-[clamp(0.65rem,3vw,0.9rem)] uppercase tracking-[0.2em] text-amber/90 lg:mx-0 lg:mt-7 lg:tracking-[0.26em]"
           >
             Forward Deployed Engineer
+          </motion.p>
+
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.8, ease }}
+            className="mx-auto mt-5 max-w-lg text-pretty text-[0.84rem] leading-[1.75] text-cream-dim sm:text-[0.95rem] lg:mx-0"
+          >
+            {t.hero.intro}
           </motion.p>
 
           <motion.div
             variants={fadeUp}
             transition={{ duration: 1, ease }}
-            className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
+            className="mt-7 flex flex-wrap items-center justify-center gap-5 lg:justify-start"
           >
             <a
               href="#projeler"
@@ -127,6 +136,7 @@ export function Hero() {
               </span>
             </a>
             <a
+              lang="en"
               href={site.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -140,9 +150,9 @@ export function Hero() {
 
       {/* Scroll cue */}
       <motion.a
-        href="#hakkimda"
+        href="#projeler"
         aria-label={t.hero.scrollLabel}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors duration-500 hover:text-amber sm:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors duration-500 hover:text-amber lg:flex"
         initial={reduce ? undefined : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 1.8 }}
