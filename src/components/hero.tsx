@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/config/site";
 import { useLang } from "@/components/language-provider";
@@ -15,6 +15,22 @@ const fadeUp = {
 export function Hero() {
   const reduce = useReducedMotion();
   const { t } = useLang();
+  const { props: desktop } = getImageProps({
+    src: "/me-hero.jpg",
+    alt: t.hero.photoAlt,
+    width: 2560,
+    height: 1440,
+    sizes: "920px",
+  });
+  const { props: mobile } = getImageProps({
+    src: "/me-hero-mobile.jpg",
+    alt: t.hero.photoAlt,
+    width: 1080,
+    height: 1350,
+    sizes: "(max-width: 480px) 85vw, 400px",
+    loading: "eager",
+    fetchPriority: "high",
+  });
 
   return (
     <section
@@ -49,14 +65,10 @@ export function Hero() {
             }}
             transition={{ duration: 2.4, delay: 0.15, ease }}
           >
-            <Image
-              src="/me.jpg"
-              alt={t.hero.photoAlt}
-              fill
-              priority
-              sizes="(max-width: 640px) 76vw, (max-width: 1024px) 384px, 480px"
-              className="object-cover"
-            />
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
+              <img {...mobile} alt={mobile.alt} className="h-full w-full object-cover object-[center_70%] lg:object-right" />
+            </picture>
             {/* Warm lamp wash from the top-right corner */}
             <div
               aria-hidden

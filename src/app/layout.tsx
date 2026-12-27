@@ -55,9 +55,9 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/me.jpg",
-        width: 720,
-        height: 720,
+        url: "/me-hero.jpg",
+        width: 2560,
+        height: 1440,
         alt: `${site.name}'in masa lambası ışığında çekilmiş portresi`,
       },
     ],
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — Portfolyo`,
     description,
-    images: ["/me.jpg"],
+    images: ["/me-hero.jpg"],
   },
   robots: { index: true, follow: true },
 };
