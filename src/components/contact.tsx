@@ -37,42 +37,28 @@ export function Contact() {
               {t.contact.titleLine3}
             </h2>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${site.email}`}
-                className="group inline-flex items-center justify-center gap-3 rounded-full border border-amber/40 bg-amber/10 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-amber-soft transition-all duration-500 hover:border-amber/70 hover:bg-amber/15 hover:shadow-[0_0_44px_-10px_rgba(232,184,107,0.5)]"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-amber/40 bg-amber/10 px-2 font-mono text-[clamp(0.72rem,3.4vw,0.875rem)] text-amber-soft transition-colors hover:bg-amber/15 sm:w-auto sm:px-6"
               >
-                <span aria-hidden>✉</span>
                 {site.email}
               </a>
-              <a
-                href={site.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-cream-dim transition-all duration-500 hover:border-amber/40 hover:text-cream"
-              >
-                github.com/{site.githubUsername}
-                <span
-                  aria-hidden
-                  className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              {[
+                { name: "GitHub", url: site.githubUrl },
+                { name: "LinkedIn", url: site.linkedinUrl },
+              ].map(({ name, url }) => (
+                <a
+                  key={name}
+                  href={url}
+                  lang="en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line px-2 font-mono text-xs text-cream-dim transition-colors hover:border-amber/40 hover:text-cream sm:flex-none sm:px-6"
                 >
-                  ↗
-                </span>
-              </a>
-              <a
-                href={site.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-cream-dim transition-all duration-500 hover:border-amber/40 hover:text-cream"
-              >
-                linkedin.com/in/demirabdulkadir
-                <span
-                  aria-hidden
-                  className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                >
-                  ↗
-                </span>
-              </a>
+                  {name} <span aria-hidden>↗</span>
+                </a>
+              ))}
             </div>
           </Reveal>
         </div>
