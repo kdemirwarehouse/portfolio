@@ -3,6 +3,8 @@ import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
 import { LanguageProvider } from "@/components/language-provider";
+import { SiteHeader, SkipLink } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Spotlight } from "@/components/spotlight";
 import { site } from "@/config/site";
 
@@ -78,16 +80,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="grain vignette relative flex min-h-full flex-col bg-night text-cream">
-        <a
-          href="#icerik"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-night"
-        >
-          İçeriğe geç
-        </a>
         <LanguageProvider>
           <MotionProvider>
+            <SkipLink />
             <Spotlight />
-            {children}
+            <div className="relative z-10 flex flex-1 flex-col">
+              <SiteHeader />
+              <main id="icerik" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
           </MotionProvider>
         </LanguageProvider>
       </body>

@@ -35,7 +35,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-baslik"
-      className="relative isolate flex min-h-svh flex-col justify-center overflow-clip px-5 pb-10 pt-20 sm:px-10 lg:px-16 lg:pb-28 lg:pt-24"
+      className="relative isolate flex min-h-svh flex-col justify-center overflow-clip px-5 pb-10 pt-28 sm:px-10 sm:pt-20 lg:px-16 lg:pb-28 lg:pt-24"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* Photo — mobile: top, desktop: right */}
