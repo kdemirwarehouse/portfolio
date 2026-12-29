@@ -1,38 +1,76 @@
-# A.Kadir Demir — Portfolyo
+<h1 align="center">A.Kadir Demir</h1>
 
-Kişisel portfolyo sitesi. Next.js (App Router), TypeScript, Tailwind CSS ve Framer Motion ile hazırlandı. Ana sayfadaki dört proje ve proje detayları yerel içerikten üretilir. `/projeler` arşivi GitHub API üzerinden sunucuda alınır ve saatlik önbelleklenir.
+<p align="center">
+  <strong>Forward Deployed Engineer</strong><br>
+  Fintech · Bankacılık · Açıklanabilir yapay zekâ
+</p>
 
-## Çalıştırma
+<p align="center">
+  <a href="https://kdemirwarehouse.vercel.app"><strong>kdemirwarehouse.vercel.app ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://kdemirwarehouse.vercel.app/projeler">Proje arşivi</a>
+  &nbsp; · &nbsp;
+  <a href="https://kdemirwarehouse.vercel.app/#iletisim">İletişim</a>
+</p>
+
+<a href="https://kdemirwarehouse.vercel.app">
+  <img src="docs/intro.gif" width="100%" alt="Kamera masa lambasından Kadir’e kayıyor, ardından portfolyonun giriş ekranı görünüyor.">
+</a>
+
+## Lambanın altındaki işler
+
+Bir banka işlemi neden şüpheli görünür? Bir teslimat dolabı en çok hangi saatlerde kullanılır? Bu portfolyoda, sahada karşılaşılan soruları nasıl yazılım projelerine dönüştürdüğümü anlatıyorum. Her projenin Türkçe ve İngilizce sayfasında problemi, teknik kararlarımı ve sonucu bulabilirsin.
+
+| Proje | Ne yapıyor? | Teknolojiler |
+| --- | --- | --- |
+| [AegisGraph](https://kdemirwarehouse.vercel.app/projeler/aegisgraph) | Şüpheli banka işlemlerini işaretliyor ve her alarmın gerekçesini analiste gösteriyor. | LightGBM, SHAP, NetworkX |
+| [Smart Locker](https://kdemirwarehouse.vercel.app/projeler/smart-locker) | Paketlere uygun dolap gözünü seçiyor ve yoğun saatleri tahmin ediyor. | Python, FastAPI, SQLite |
+| [Mardin Sesli Rehber](https://kdemirwarehouse.vercel.app/projeler/mardin-audio-guide) | Mardin’in tarihi yapılarını keşfetmeyi ve hikâyelerini çevrimdışı dinlemeyi sağlıyor. | Next.js, TypeScript, PostgreSQL |
+| [Nesne Takibi](https://kdemirwarehouse.vercel.app/projeler/object-tracking) | Videodaki nesneleri takip ediyor ve çizgiden geçenleri sınıflarına göre sayıyor. | YOLOv11, ByteTrack, OpenCV |
+
+## Kendi ortamında çalıştır
+
+Siteyi [doğrudan tarayıcıda açabilir](https://kdemirwarehouse.vercel.app) veya aşağıdaki komutlarla bilgisayarında çalıştırabilirsin. **Node.js 20.9 veya üzeri** ve npm yeterli. API anahtarı ya da `.env` dosyası gerekmiyor.
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # üretim derlemesi
-npm run start    # derlenmiş siteyi çalıştırır
-npm run lint     # ESLint
+git clone https://github.com/kdemirwarehouse/portfolio.git
+cd portfolio
+npm ci
+npm run dev
 ```
 
-`.env` dosyası gerekmez; site token kullanmaz.
+Tarayıcıda [localhost:3000](http://localhost:3000) adresini aç. İlk derlemede yazı tiplerinin yüklenmesi için internet bağlantısı gerekir.
 
-## İçerik nerede değiştirilir?
+Kendi Vercel hesabında bir kopya oluşturmak için aşağıdaki düğmeyi kullanabilirsin.
 
-- `src/config/site.ts` isim, iletişim bilgileri ve teknoloji listesini içerir.
-- `src/i18n/dictionaries.ts` Türkçe ve İngilizce giriş, ilgi alanları ve arayüz metinlerini içerir.
-- `src/config/projects.ts` ana sayfadaki kartların sırasını ve `/projeler/[slug]` sayfalarının içeriğini belirler.
-- `public/projects/` proje ekran görüntülerini içerir. Portre için `public/me-hero.jpg` ve `public/me-hero-mobile.jpg` kullanılır.
+[![Vercel ile yayınla](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkdemirwarehouse%2Fportfolio)
 
-### Öne çıkan proje ekleme
+<details>
+<summary><strong>İçeriği düzenleme ve yayınlama</strong></summary>
 
-`projects` dizisine benzersiz bir `slug`, GitHub depo adı, ekran görüntüsü yolu, teknolojiler ve iki dilde proje öyküsü ekleyin. Çalışan bir demo varsa `demo` alanına adresini yazın. Kart ve detay sayfası aynı kaydı kullanır. Performans sonuçlarını güncellerken değerlendirme koşullarını da belirtin.
+Site Next.js App Router, TypeScript, Tailwind CSS ve Framer Motion ile hazırlandı.
 
-### Arşiv
+| İçerik | Dosya |
+| --- | --- |
+| İsim, iletişim ve teknolojiler | [site.ts](src/config/site.ts) |
+| Türkçe ve İngilizce metinler | [dictionaries.ts](src/i18n/dictionaries.ts) |
+| Öne çıkan projeler, sıralama ve detay sayfaları | [projects.ts](src/config/projects.ts) |
+| Proje ekran görüntüleri | [public/projects](public/projects) |
+| GitHub arşivinin veri kaynağı | [github.ts](src/lib/github.ts) |
+| Renkler, film greni ve portre maskesi | [globals.css](src/app/globals.css) |
 
-`/projeler` sayfası ilk açılışta 12 kart gösterir. Arama, yüklenen tüm depoların adını, açıklamasını ve etiketlerini tarar. Fork'lar ve profil deposu hariç tutulur. GitHub açıklamaları özgün dilinde gösterilir.
+Yeni bir proje eklemek için `projects` dizisinde benzersiz bir `slug` belirle. Depo adını, ekran görüntüsünü, teknolojileri ve iki dilde proje metinlerini ekle. Ana sayfa kartı ve detay sayfası aynı kayıttan oluşturulur.
 
-## GitHub API ve hata durumu
+Arşiv, GitHub API üzerinden en son güncellenen 100 depoyu alır. Fork’ları ve profil deposunu filtreler. Sonuçları bir saat önbellekte tutar ve 12’şer kart halinde gösterir. GitHub’a ulaşılamadığında öne çıkan projeler ve detay sayfaları erişilebilir kalır.
 
-Projeler `https://api.github.com/users/kdemirwarehouse/repos?per_page=100&sort=updated` adresinden sunucu tarafında, `next: { revalidate: 3600 }` ile çekilir. API hata verirse veya istek limiti dolarsa sayfa çökmez; "Projeler şu an yüklenemedi" mesajı ve GitHub profiline bir bağlantı gösterilir.
+Üretim sürümünü yerelde kontrol etmek için geliştirme sunucusunu durdurup şu komutları çalıştır.
 
-## Ortam değişkenleri
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-`NEXT_PUBLIC_SITE_URL` (isteğe bağlı): Open Graph ve canonical adresler için site URL'si. Verilmezse `https://kdemirwarehouse.vercel.app` kullanılır. Yayın adresiniz değişince bu değeri ayarlayın ya da `src/app/layout.tsx` içindeki varsayılanı güncelleyin.
+Kendi adresinde yayınlarken `NEXT_PUBLIC_SITE_URL` değerini derlemeden önce tam HTTPS adresinle ayarla. Site bu adresi arama motorları ve sosyal medya önizlemeleri için kullanır.
+
+</details>
