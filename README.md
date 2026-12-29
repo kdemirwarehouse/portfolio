@@ -19,11 +19,8 @@
 
 ## Lambanın altındaki işler
 
-Bir banka işlemi neden şüpheli görünür? Bir teslimat dolabı en çok hangi saatlerde kullanılır? Bu portfolyoda, sahada karşılaşılan soruları nasıl yazılım projelerine dönüştürdüğümü anlatıyorum. Her projenin Türkçe ve İngilizce sayfasında problemi, teknik kararlarımı ve sonucu bulabilirsin.
-
 | Proje | Ne yapıyor? | Teknolojiler |
 | --- | --- | --- |
-| [AegisGraph](https://kdemirwarehouse.vercel.app/projeler/aegisgraph) | Şüpheli banka işlemlerini işaretliyor ve her alarmın gerekçesini analiste gösteriyor. | LightGBM, SHAP, NetworkX |
-| [Smart Locker](https://kdemirwarehouse.vercel.app/projeler/smart-locker) | Paketlere uygun dolap gözünü seçiyor ve yoğun saatleri tahmin ediyor. | Python, FastAPI, SQLite |
-| [Mardin Sesli Rehber](https://kdemirwarehouse.vercel.app/projeler/mardin-audio-guide) | Mardin’in tarihi yapılarını keşfetmeyi ve hikâyelerini çevrimdışı dinlemeyi sağlıyor. | Next.js, TypeScript, PostgreSQL |
-| [Nesne Takibi](https://kdemirwarehouse.vercel.app/projeler/object-tracking) | Videodaki nesneleri takip ediyor ve çizgiden geçenleri sınıflarına göre sayıyor. | YOLOv11, ByteTrack, OpenCV |
+| [Online Shoppers](https://github.com/kdemirwarehouse/online-shoppers-intention-eda-knn) · ★ 3 | Bir e-ticaret oturumunun satın almayla sonuçlanıp sonuçlanmayacağını tahmin etmek için üç modeli karşılaştırıyor. | Python, scikit-learn, CatBoost |
+| [AegisGraph](https://github.com/kdemirwarehouse/aegisgraph) · ★ 2 | Şüpheli banka işlemlerini işaretliyor ve her alarmın gerekçesini analiste gösteriyor. | LightGBM, SHAP, NetworkX |
+| [Smart Locker](https://github.com/kdemirwarehouse/smart-locker-ml-project) · ★ 2 | Paketin boyutuna uygun dolap gözünü seçiyor ve en yoğun teslimat saatlerini tahmin ediyor. | Python, FastAPI, SQLite |
