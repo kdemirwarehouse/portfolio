@@ -48,6 +48,32 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "banking-fraud-rag",
+    repo: "banking-fraud-rag",
+    image: "/projects/banking-fraud-rag.png",
+    technologies: ["LangChain", "Qdrant", "FastAPI", "Ollama"],
+    story: {
+      tr: {
+        category: "Bankacılık · RAG",
+        title: "Banking Fraud RAG",
+        summary: "Banka dolandırıcılığıyla ilgili soruları 20 resmi yayına dayanarak cevaplayan ve her cümlenin kaynağını, tarihini gösteren soru-cevap sistemi.",
+        alt: "Banking Fraud RAG arayüzünde kaynak numaralı cevap, tarihli belgeler ve parça skorları",
+        problem: "Dolandırıcılıkla ilgili resmi bilgiler BDDK, TCMB, MASAK ve TBB’nin ayrı belgelerine dağılmış durumda. Dil modelleri ise bilmedikleri konuda da emin bir dille yazabiliyor. Bu alanda yanlış cevap, cevapsız kalmaktan daha zararlı.",
+        solution: "AegisGraph şüpheli işlemleri yakalıyor; bu projede ise resmi belgelerden soru cevaplayan bir sistem kurdum. Anlam ve kelime aramasını birleştirip sonuçları yeniden sıralıyorum. Yerelde çalışan dil modeli yalnızca bulunan parçalara dayanıyor, geçerli kaynak gösteremezse sistem “Bilmiyorum” diyor.",
+        outcome: "Sistemi 60 test sorusuyla ölçtüm. Cevabı belgelerde olan 36 sorunun 34’ünü doğru parçayı kaynak göstererek cevapladı, cevabı olmayan 24 sorunun 23’ünde “Bilmiyorum” dedi. Yine de geçerli kaynak gösterip eksik veya yanlış cevap verebiliyor; soruları da henüz bir alan uzmanı doğrulamadı.",
+      },
+      en: {
+        category: "Banking · RAG",
+        title: "Banking Fraud RAG",
+        summary: "A question answering system for banking fraud that relies on 20 official Turkish publications and shows the source and date behind every sentence.",
+        alt: "Answer with numbered citations, dated documents and passage scores in Banking Fraud RAG",
+        problem: "Official guidance on fraud is scattered across documents from Turkish regulators, the central bank and the banks association. Language models can sound confident even when they don’t know. In this field, a wrong answer does more harm than no answer.",
+        solution: "AegisGraph flags suspicious transactions. Here I built a system that answers questions from official documents instead. It combines semantic and keyword search, then reranks the results. A local language model may only use those passages, and the system says “I don’t know” when it can’t cite a valid source.",
+        outcome: "I measured it on 60 test questions. It cited the right passage for 34 of the 36 questions the documents answer, and said “I don’t know” to 23 of the 24 they don’t. An answer can still be incomplete or wrong despite a valid citation, and no domain expert has checked the questions yet.",
+      },
+    },
+  },
+  {
     slug: "smart-locker",
     repo: "smart-locker-ml-project",
     image: "/projects/smart-locker.png",
