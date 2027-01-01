@@ -43,12 +43,20 @@ export function Projects() {
         <div className="mt-8 grid gap-6 sm:mt-12 md:grid-cols-2 lg:gap-8">
           {projects.map((project, index) => {
             const story = project.story[lang];
+            // With an odd number of projects, the last card fills both columns.
+            const wide = index === projects.length - 1 && index % 2 === 0;
             return (
               <article
                 key={project.slug}
-                className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-night-soft/70 transition-colors duration-500 hover:border-amber/45 focus-within:border-amber"
+                className={`group relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-night-soft/70 transition-colors duration-500 hover:border-amber/45 focus-within:border-amber ${
+                  wide ? "md:col-span-2 md:flex-row" : ""
+                }`}
               >
-                <div className="relative aspect-[2.05] overflow-hidden bg-night">
+                <div
+                  className={`relative aspect-[2.05] overflow-hidden bg-night ${
+                    wide ? "md:aspect-auto md:w-1/2 md:shrink-0" : ""
+                  }`}
+                >
                   <Image
                     src={project.image}
                     alt={story.alt}
